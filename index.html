@@ -1,78 +1,68 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DevToolkit : des outils gratuits et open source pour développeurs.">
-  <title>DevToolkit - Outils pour développeurs</title>
-  <link rel="stylesheet" href="style.css">
+  <title>DevToolkit – Outils gratuits pour développeurs (JSON, Base64, UUID…)</title>
+  <meta name="description" content="DevToolkit : des outils gratuits et open source pour développeurs. Formatez du JSON, encodez en Base64, générez des UUID, convertissez des couleurs… tout fonctionne dans votre navigateur.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevToolkit – Outils gratuits pour développeurs">
+  <meta property="og:description" content="Outils open source qui fonctionnent dans votre navigateur : JSON, Base64, UUID, couleurs, texte…">
+  <meta property="og:url" content="https://snnistadev.github.io/devtoolkit/">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M12 10l-5 6 5 6M20 10l5 6-5 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("dtk-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip" href="#outils">Aller aux outils</a>
 
-  <header>
-    <a class="logo" href="#">Dev<span>Toolkit</span></a>
-    <span class="version">OPEN SOURCE</span>
+  <header class="nav">
+    <a class="logo" href="#accueil" aria-label="DevToolkit, accueil">Dev<span>Toolkit</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#outils">Tous les outils</a>
+      <a href="#a-propos">À propos</a>
+      <a href="https://github.com/SnnistaDev/devtoolkit" target="_blank" rel="noopener">GitHub</a>
+      <button id="theme-toggle" class="btn ghost sm" type="button" aria-label="Basculer entre thème clair et sombre">Thème</button>
+    </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">LA BOÎTE À OUTILS DES DÉVELOPPEURS</p>
-      <h1>Codez mieux.<br><span>Gagnez du temps.</span></h1>
-      <p class="subtitle">
-        Des outils simples, gratuits et accessibles pour faciliter
-        votre quotidien de développeur.
-      </p>
+    <section id="accueil" class="hero">
+      <h1>Les outils du quotidien des développeurs, dans votre navigateur.</h1>
+      <p class="subtitle">Gratuits, open source, sans compte. Vos données restent sur votre appareil : rien n’est envoyé à un serveur.</p>
+      <form id="search-form" role="search" class="search">
+        <label for="search" class="sr">Rechercher un outil</label>
+        <input id="search" type="search" placeholder="Rechercher un outil : json, base64, uuid, couleur…" autocomplete="off">
+      </form>
     </section>
 
-    <section class="tools">
-      <h2>Nos outils</h2>
-
-      <div class="tool-grid">
-
-        <article class="tool-card">
-          <h3>JSON Formatter</h3>
-          <p>Formatez et vérifiez votre code JSON.</p>
-          <textarea id="jsonInput" placeholder='{"nom":"DevToolkit"}'></textarea>
-          <button onclick="formatJSON()">Formater JSON</button>
-          <pre id="jsonOutput"></pre>
-        </article>
-
-        <article class="tool-card">
-          <h3>Color Picker</h3>
-          <p>Choisissez une couleur et obtenez son code HEX.</p>
-          <input type="color" id="colorInput" value="#6366f1">
-          <p id="colorOutput">#6366F1</p>
-          <button onclick="copyColor()">Copier la couleur</button>
-        </article>
-
-        <article class="tool-card">
-          <h3>Text Counter</h3>
-          <p>Comptez les mots et les caractères.</p>
-          <textarea id="textInput" placeholder="Écrivez votre texte..."></textarea>
-          <p id="textOutput">0 mots · 0 caractères</p>
-        </article>
-
-        <article class="tool-card">
-          <h3>Base64 Encoder</h3>
-          <p>Encodez et décodez du texte en Base64.</p>
-          <textarea id="baseInput" placeholder="Votre texte..."></textarea>
-          <div class="buttons">
-            <button onclick="encodeBase64()">Encoder</button>
-            <button onclick="decodeBase64()">Décoder</button>
-          </div>
-          <pre id="baseOutput"></pre>
-        </article>
-
+    <section id="outils" class="tools" aria-labelledby="tools-title">
+      <div class="tools-head">
+        <h2 id="tools-title">Tous les outils</h2>
+        <div id="filters" class="filters" role="group" aria-label="Filtrer par catégorie"></div>
       </div>
+      <p id="count" class="muted" aria-live="polite"></p>
+      <div id="grid" class="tool-grid"></div>
+      <p id="empty" class="empty" hidden>Aucun outil ne correspond à votre recherche. Essayez un autre mot ou choisissez « Tous ».</p>
+    </section>
+
+    <section id="a-propos" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <p>DevToolkit est un projet open source sous licence MIT. Chaque outil s’exécute localement dans votre navigateur avec du HTML, du CSS et du JavaScript simples, sans backend ni dépendance externe.</p>
+      <p>Une idée d’outil ou un bug ? Ouvrez une <a href="https://github.com/SnnistaDev/devtoolkit/issues" target="_blank" rel="noopener">issue sur GitHub</a>.</p>
     </section>
   </main>
 
   <footer>
-    <p>DevToolkit © 2026 · Projet open source sous licence MIT</p>
-    <a href="https://github.com/SnnistaDev/devtoolkit">Voir sur GitHub</a>
+    <p>DevToolkit © 2026. Projet open source sous licence MIT.</p>
+    <a href="https://github.com/SnnistaDev/devtoolkit" target="_blank" rel="noopener">Voir sur GitHub</a>
   </footer>
 
-  <script src="script.js"></script>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
