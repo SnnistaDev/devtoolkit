@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevToolkit : des outils gratuits et open source pour développeurs.">
+  <title>DevToolkit - Outils pour développeurs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#">Dev<span>Toolkit</span></a>
+    <span class="version">OPEN SOURCE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LA BOÎTE À OUTILS DES DÉVELOPPEURS</p>
+      <h1>Codez mieux.<br><span>Gagnez du temps.</span></h1>
+      <p class="subtitle">
+        Des outils simples, gratuits et accessibles pour faciliter
+        votre quotidien de développeur.
+      </p>
+    </section>
+
+    <section class="tools">
+      <h2>Nos outils</h2>
+
+      <div class="tool-grid">
+
+        <article class="tool-card">
+          <h3>JSON Formatter</h3>
+          <p>Formatez et vérifiez votre code JSON.</p>
+          <textarea id="jsonInput" placeholder='{"nom":"DevToolkit"}'></textarea>
+          <button onclick="formatJSON()">Formater JSON</button>
+          <pre id="jsonOutput"></pre>
+        </article>
+
+        <article class="tool-card">
+          <h3>Color Picker</h3>
+          <p>Choisissez une couleur et obtenez son code HEX.</p>
+          <input type="color" id="colorInput" value="#6366f1">
+          <p id="colorOutput">#6366F1</p>
+          <button onclick="copyColor()">Copier la couleur</button>
+        </article>
+
+        <article class="tool-card">
+          <h3>Text Counter</h3>
+          <p>Comptez les mots et les caractères.</p>
+          <textarea id="textInput" placeholder="Écrivez votre texte..."></textarea>
+          <p id="textOutput">0 mots · 0 caractères</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Base64 Encoder</h3>
+          <p>Encodez et décodez du texte en Base64.</p>
+          <textarea id="baseInput" placeholder="Votre texte..."></textarea>
+          <div class="buttons">
+            <button onclick="encodeBase64()">Encoder</button>
+            <button onclick="decodeBase64()">Décoder</button>
+          </div>
+          <pre id="baseOutput"></pre>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>DevToolkit © 2026 · Projet open source sous licence MIT</p>
+    <a href="https://github.com/SnnistaDev/devtoolkit">Voir sur GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
